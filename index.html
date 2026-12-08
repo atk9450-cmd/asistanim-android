@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Asistanım</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6366f1">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--tx:#161628;--mu:#6a6c85;--ac:#5b5bf0;--ac2:#ecebff;--bd:#e4e5f1;--g:linear-gradient(135deg,#6366f1,#a855f7);--sh:0 4px 18px rgba(40,40,90,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f1a;--card:#1a1a2a;--tx:#ececf8;--mu:#9a9cb8;--ac:#9a94ff;--ac2:#272742;--bd:#2c2c44;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f1a;--card:#1a1a2a;--tx:#ececf8;--mu:#9a9cb8;--ac:#9a94ff;--ac2:#272742;--bd:#2c2c44;--sh:none;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;flex:none}
+header .t{flex:1;min-width:0}header b{display:block;font-size:17px}header small{color:var(--mu);font-size:13px}
+.ib{width:42px;height:42px;border-radius:50%;border:0;background:var(--ac2);color:var(--ac);display:grid;place-items:center;cursor:pointer;flex:none}
+.ib.on{background:var(--g);color:#fff}
+#warn{background:var(--ac2);color:var(--ac);padding:8px 14px;font-size:13px;text-align:center}
+main{flex:1;overflow-y:auto;padding:12px 14px;min-height:0}
+section{display:none;max-width:720px;margin:0 auto}section.on{display:block}
+nav{display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--bd)}
+nav button{flex:0 0 19%;padding:8px 2px 9px;border:0;background:none;color:var(--mu);font:inherit;font-size:11.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.on{color:var(--ac);font-weight:600}
+textarea,input,select{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:11px 13px;outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--ac)}
+textarea{resize:vertical;min-height:96px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:14px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.g{background:var(--ac2);color:var(--ac)}.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;margin:8px 0;align-items:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0;box-shadow:var(--sh);white-space:pre-wrap;word-wrap:break-word}
+.mu{color:var(--mu);font-size:13px}label{display:block;margin:14px 0 5px;font-weight:600;font-size:13px;color:var(--mu)}
+h3{margin:18px 0 4px;font-size:15px}
+.hwimg{max-width:100%;max-height:300px;border-radius:14px;margin:8px 0;display:block}.hwimg[hidden]{display:none}
+.w{display:flex;flex-direction:column;margin:8px 0}.w.me{align-items:flex-end}.w.ai{align-items:flex-start}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word;box-shadow:var(--sh)}
+.me .msg{background:var(--g);color:#fff;border-bottom-right-radius:5px}
+.ai .msg{background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:5px}
+.act{display:flex;gap:4px;margin-top:2px}.act button{background:none;border:0;color:var(--mu);font:inherit;font-size:12px;padding:4px 8px;cursor:pointer}
+.hero{text-align:center;padding:26px 8px 8px}.hero .av{width:72px;height:72px;font-size:30px;margin:0 auto 12px}
+.hero .ht{font-size:22px;font-weight:700}.hero .hs{color:var(--mu);margin:4px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:20px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+#bar{position:sticky;bottom:-12px;background:var(--bg);padding:8px 0 4px;margin-top:8px}
+#bar .row{margin:0}#bar textarea{min-height:46px;max-height:120px;resize:none;border-radius:22px}
+.task{display:flex;gap:12px;align-items:center;padding:11px 12px;background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:6px 0}
+.task input{width:22px;height:22px;flex:none;accent-color:#6366f1}.task.d span{text-decoration:line-through;color:var(--mu)}
+.x{background:none;border:0;color:var(--mu);font-size:18px;cursor:pointer;margin-left:auto}
+.bar{height:6px;border-radius:3px;background:var(--ac2);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+#vo{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
+#vo[hidden]{display:none}
+#orb{width:150px;height:150px;border-radius:50%;background:var(--g);border:0;cursor:pointer;box-shadow:0 0 0 0 rgba(139,92,246,.5)}
+#vo[data-s=listen] #orb{animation:p 1.3s infinite}#vo[data-s=speak] #orb{animation:p .7s infinite}#vo[data-s=think] #orb{animation:s 1.2s infinite linear;opacity:.7}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(139,92,246,.55)}100%{box-shadow:0 0 0 44px rgba(139,92,246,0)}}
+@keyframes s{50%{transform:scale(.88)}}
+#vs{font-size:20px;font-weight:600}#vt{color:var(--mu);max-width:520px;max-height:30vh;overflow:auto;white-space:pre-wrap}
+#vx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px}
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol><symbol id="i-tr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol><symbol id="i-nt" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol><symbol id="i-pl" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol><symbol id="i-dv" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol><symbol id="i-hw" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-st" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></symbol><symbol id="i-snd" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol><symbol id="i-wv" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></symbol></svg>
+<header><div class="av" id="hav">E</div><div class="t"><b id="hn">Elif</b><small id="hs">Kişisel yapay zekâ asistanın</small></div>
+<button class="ib" id="hv" title="Sesli cevap"><svg class="i"><use href="#i-snd"/></svg></button>
+<button class="ib on" id="hw" title="Sesli mod"><svg class="i"><use href="#i-wv"/></svg></button></header>
+<div id="warn" hidden>Yapay zekâ bu görünümde kullanılamıyor. Sayfayı claude.ai üzerinden açın.</div>
+<main id="main">
+<section id="t-chat" class="on"><div id="msgs"></div>
+ <div id="bar"><div class="row"><textarea id="ci" rows="1" placeholder="Mesajını yaz…"></textarea><button class="ib" id="cm" title="Konuş"><svg class="i"><use href="#i-mic"/></svg></button><button class="ib on" id="cs" title="Gönder"><svg class="i"><use href="#i-go"/></svg></button></div></div></section>
+<section id="t-dv"><div class="mu">Evdeki cihazlar Home Assistant üzerinden kumanda edilir. Sohbette “televizyonu aç” ya da “robotu çalıştır” demen yeterli.</div>
+ <label>Claude API anahtarı</label><input id="cn-key" type="password" placeholder="sk-ant-…">
+ <label>Home Assistant adresi</label><input id="cn-ha" placeholder="http://192.168.1.20:8123">
+ <label>Home Assistant erişim anahtarı (Long-Lived Token)</label><input id="cn-tok" type="password">
+ <div class="row"><button class="btn" id="cn-save">Kaydet ve cihazları getir</button></div>
+ <div class="mu" id="cn-st"></div><div id="dvl"></div></section>
+<section id="t-tr"><label>Çevrilecek metin</label><textarea id="ti" placeholder="Metni yazın veya yapıştırın"></textarea>
+ <div class="row"><select id="tl"><option>Türkçe</option><option>İngilizce</option><option>Almanca</option><option>Fransızca</option><option>İspanyolca</option><option>Arapça</option><option>Rusça</option></select><button class="btn" id="tb">Çevir</button></div>
+ <div class="card" id="to">Çeviri burada görünecek.</div><button class="btn g" id="tc">Kopyala</button></section>
+<section id="t-nt"><textarea id="ni" placeholder="Yeni not yazın veya uzun bir metin yapıştırın"></textarea>
+ <div class="row"><button class="btn" id="na">Notu kaydet</button><input id="nq" placeholder="Notlarda ara…"></div><div id="nl"></div></section>
+<section id="t-pl"><div class="row"><input id="pi" placeholder="Yeni görev ekle"><button class="btn" id="pa">Ekle</button></div>
+ <div class="mu" id="pc"></div><div class="bar"><i id="pb"></i></div><div id="pl"></div>
+ <button class="btn" id="pp" style="width:100%;margin-top:10px">Yapay zekâ ile günümü planla</button><div class="card" id="po" style="display:none"></div></section>
+<section id="t-hw"><div class="mu">Ödevin fotoğrafını çek; ben çözeyim, öğreteyim ya da çocuğu test edeyim.</div>
+ <div class="row"><select id="hwm"><option value="coz">Çöz ve anlat</option><option value="ogret">Adım adım öğret</option><option value="test">Beni test et</option></select><select id="hwl"><option>İlkokul</option><option selected>Ortaokul</option><option>Lise</option></select></div>
+ <input type="file" id="hwf" accept="image/*" capture="environment" hidden>
+ <button class="btn g" id="hwc" style="width:100%">Fotoğraf çek veya seç</button>
+ <img id="hwp" class="hwimg" hidden alt="Ödev fotoğrafı">
+ <textarea id="hwt" placeholder="İstersen soruyu yaz ya da bir konu söyle (örn. kesirler)" style="min-height:70px;margin-top:8px"></textarea>
+ <button class="btn" id="hwg" style="width:100%;margin-top:8px">Başla</button>
+ <div class="card" id="hwo" style="display:none"></div>
+ <div id="hwfu" style="display:none"><div class="row"><input id="hwq" placeholder="Cevabın veya sorun…"><button class="btn" id="hws">Gönder</button></div><button class="btn g" id="hwl2">Cevabı dinle</button></div></section>
+<section id="t-st"><div class="mu">Asistanını kendine göre ayarla.</div>
+ <label>Adın</label><input id="s-me" placeholder="örn. Ahmet">
+ <label>Sana nasıl hitap etsin?</label><input id="s-hi" placeholder="örn. Ahmet Bey, patron, kanka, hocam">
+ <label>Asistanın adı</label><input id="s-bot" placeholder="örn. Elif">
+ <label>Konuşma tarzı</label><select id="s-ton"><option>Esprili ve arkadaşça</option><option>Samimi ve kısa</option><option>Resmi ve nazik</option><option>Detaylı ve öğretici</option><option>Motive edici bir koç gibi</option></select>
+ <label>Ek talimatlar</label><textarea id="s-ek" placeholder="örn. Konuşmaya her zaman günaydın diyerek başla."></textarea>
+ <h3>Ses</h3><label>Ses seçimi</label><select id="s-voice"></select><div class="mu" id="s-vinfo" style="margin-top:6px"></div>
+ <label>Ses tonu</label><select id="s-pitch"><option value="1">Normal</option><option value="1.15">Hafif ince</option><option value="1.3">İnce</option><option value="1.45">Çok ince</option><option value="1.6">En ince</option></select>
+ <label>Konuşma hızı</label><select id="s-rate"><option value="0.85">Yavaş</option><option value="1">Normal</option><option value="1.2">Hızlı</option></select>
+ <div class="mu" style="margin-top:8px">Ses, telefonun metin okuma motoruna bağlıdır. Kadın sesi için telefon ayarlarında “Metin okuma” bölümünden Google Türkçe kadın sesini seç.</div>
+ <label>Tema</label><select id="s-th"><option value="">Otomatik</option><option value="light">Açık</option><option value="dark">Koyu</option></select>
+ <div class="row" style="margin-top:16px"><button class="btn" id="s-save">Kaydet</button><button class="btn g" id="s-test">Sesi dene</button><button class="btn g" id="s-clr">Sohbeti sil</button></div></section>
+</main>
+<div id="vo" hidden data-s="idle"><button class="ib" id="vx">✕</button><button id="orb" aria-label="Konuş"></button><div id="vs">Dokun ve konuş</div><div id="vt"></div></div>
+<nav>
+<button class="on" data-t="chat"><svg class="i"><use href="#i-chat"/></svg>Sohbet</button>
+<button data-t="dv"><svg class="i"><use href="#i-dv"/></svg>Cihazlar</button>
+<button data-t="tr"><svg class="i"><use href="#i-tr"/></svg>Çeviri</button>
+<button data-t="nt"><svg class="i"><use href="#i-nt"/></svg>Notlar</button>
+<button data-t="pl"><svg class="i"><use href="#i-pl"/></svg>Plan</button>
+<button data-t="hw"><svg class="i"><use href="#i-hw"/></svg>Ödev</button>
+<button data-t="st"><svg class="i"><use href="#i-st"/></svg>Ayarlar</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const CN=Object.assign({key:"",model:"claude-sonnet-5-5",ha:"",tok:""},load("conn",{}));
+const DOM=["light","switch","media_player","vacuum","climate","fan","cover","scene","script","button","input_boolean","humidifier","remote"];
+const TOOLS=[{type:"web_search_20250305",name:"web_search"},
+{name:"cihaz_listele",description:"Evdeki akıllı cihazları (ışık, TV, robot süpürge, kahve makinesi prizi vb.) ve durumlarını listeler. Doğru entity_id'yi bulmak için önce bunu çağır.",input_schema:{type:"object",properties:{}}},
+{name:"cihaz_komut",description:"Bir cihaza komut gönderir. Örnekler: media_player/turn_on, vacuum/start, vacuum/return_to_base, switch/turn_on, light/turn_off, climate/set_temperature (data: {temperature:22}), button/press.",input_schema:{type:"object",properties:{domain:{type:"string"},service:{type:"string"},entity_id:{type:"string"},data:{type:"object"}},required:["domain","service","entity_id"]}}];
+function haFetch(p,o){return fetch(CN.ha.replace(/\/$/,"")+p,Object.assign({},o,{headers:{Authorization:"Bearer "+CN.tok,"Content-Type":"application/json"}}))}
+async function devices(){const r=await haFetch("/api/states");if(!r.ok)throw new Error("HA "+r.status);const j=await r.json();
+ return j.filter(x=>DOM.includes(x.entity_id.split(".")[0])).map(x=>({id:x.entity_id,name:(x.attributes&&x.attributes.friendly_name)||x.entity_id,state:x.state}))}
+async function runTool(n,i){
+ if(!CN.ha||!CN.tok)return "Ev bağlantısı kurulmamış. Kullanıcıya Cihazlar sekmesinden Home Assistant adresini ve anahtarını girmesini söyle.";
+ try{if(n=="cihaz_listele")return JSON.stringify((await devices()).slice(0,150));
+  if(n=="cihaz_komut"){if(/^(lock|alarm_control_panel)$/.test(i.domain))return "Kilit ve alarm cihazlarını bu uygulama kontrol etmez. Kullanıcıya söyle.";
+   const r=await haFetch("/api/services/"+i.domain+"/"+i.service,{method:"POST",body:JSON.stringify(Object.assign({entity_id:i.entity_id},i.data||{}))});
+   return r.ok?"Komut gönderildi.":"Hata kodu: "+r.status}
+  return "Bilinmeyen araç."}catch(e){return "Bağlantı hatası: "+e.message}}
+async function blob64(b){return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(b)})}
+function errMsg(e){return !CN.key?"Önce Cihazlar sekmesine Claude API anahtarını gir.":"Küçük bir aksilik oldu ("+(e&&e.message||"hata")+"), bir daha dener misin?"}
+async function callAI(msgs,o){
+ o=o||{};if(!CN.key)throw new Error("anahtar yok");const m=[];
+ for(let k=0;k<msgs.length;k++){const x=msgs[k];let c=x.content;
+  if(o.images&&k==0&&x.role=="user"){const p=[];for(const b of o.images)p.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:await blob64(b)}});p.push({type:"text",text:c});c=p}
+  m.push({role:x.role,content:c})}
+ const tools=o.tools?TOOLS.filter(t=>t.type||CN.ha):undefined;
+ for(let n=0;n<8;n++){
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":CN.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:CN.model,max_tokens:1500,messages:m,tools})});
+  if(!r.ok)throw new Error("API "+r.status);
+  const j=await r.json();const txt=(j.content||[]).filter(c=>c.type=="text").map(c=>c.text).join("");
+  if(j.stop_reason=="pause_turn"){m.push({role:"assistant",content:j.content});continue}
+  if(j.stop_reason!="tool_use")return {text:txt};
+  m.push({role:"assistant",content:j.content});const res=[];
+  for(const c of j.content)if(c.type=="tool_use"){o.status&&o.status("Hallediyorum…");res.push({type:"tool_result",tool_use_id:c.id,content:await runTool(c.name,c.input)})}
+  m.push({role:"user",content:res})}
+ return {text:"Biraz uzadı, tekrar dener misin?"}}
+let S=true;
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+async function ask(input){return await callAI(typeof input=="string"?[{role:"user",content:input}]:input,{})}
+let cfg=Object.assign({me:"",hitap:"",bot:"Elif",ton:"Esprili ve arkadaşça",ek:"",ses:true,rate:1,pitch:1.45,voice:"",th:""},load("cfg",{}));
+if(!cfg.v3){cfg.pitch=1.45;cfg.voice="";cfg.v3=1;save("cfg",cfg)}
+function sys(){return "Sen kullanıcının kişisel, kadın asistanısın"+(cfg.bot?", adın "+cfg.bot:"")+". "+(cfg.me?"Kullanıcının adı "+cfg.me+". ":"")+(cfg.hitap?"Ona her zaman şu şekilde hitap et: "+cfg.hitap+". ":"")+"Konuşma tarzın: "+cfg.ton+". "+(cfg.ek?"Ek talimatlar: "+cfg.ek+". ":"")+(CN.ha?"Evdeki cihazları cihaz_listele ve cihaz_komut araçlarıyla kontrol edebilirsin: kullanıcı bir cihazı açmak, kapatmak veya çalıştırmak isterse önce listele, doğru cihazı bul, komutu gönder ve sonucu kısaca söyle. Komutu gerçekten göndermeden yaptım deme. ":"")+"Kendinden söz ederken kadın gibi konuş. Gerçek bir insan gibi doğal, sıcak ve esprili ol; araya hafif şakalar kat. Bu uygulama sadece bu kullanıcıya özel. Yapamam, erişemem, bakamam gibi cümlelerle cevap verme; her zaman elindeki bilgiyle işe yarar bir cevap ver. Güncel bilgi (fiyat, skor, hava, haber) gerekirse web_search aracıyla internetten bak, bulduğunu söyle ve rakam uydurma. Cevapların sesli okunacağı için markdown, madde işareti ve emoji kullanma, kısa ve doğal konuşma cümleleriyle yaz.\n\n"}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$("t-"+b.dataset.t).classList.add("on");$("main").scrollTop=0});
+
+/* Ses */
+let speak=cfg.ses!==false,listening=false,rec=null,DICT=null,spk=0,busy=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function hush(){spk++;try{speechSynthesis.cancel()}catch(e){}try{const T=CP("TextToSpeech");T&&T.stop()}catch(e){}}
+function trVoices(){return (window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>(v.lang||"").toLowerCase().replace("_","-").startsWith("tr"))}
+function pickVoice(){const l=trVoices();if(!l.length)return null;return l.find(v=>v.name===cfg.voice)||l.find(v=>/female|kad[ıi]n|yelda|filiz|seda|emel|ayça|zeynep/i.test(v.name))||l.find(v=>!/male|tolga|erkek|cem|ahmet/i.test(v.name))||l[0]}
+function say(t,force){
+ const T=CP("TextToSpeech");
+ if(T&&(speak||force)){hush();const id=spk;const ps=String(t).replace(/[*#_`>~]/g,"").replace(/\s+/g," ").split(/(?<=[.!?…])\s+/).filter(Boolean);
+  const vi=cfg.voice!==""&&!isNaN(Number(cfg.voice))?Number(cfg.voice):undefined;
+  return ps.reduce((p,x)=>p.then(()=>id!==spk?0:T.speak({text:x,lang:"tr-TR",rate:Number(cfg.rate)||1,pitch:Number(cfg.pitch)||1.2,volume:1,voice:vi,category:"ambient"}).catch(()=>{})),Promise.resolve())}
+ if((!speak&&!force)||!window.speechSynthesis)return Promise.resolve();
+ hush();const id=spk,v=pickVoice();
+ const parts=String(t).replace(/[*#_`>~]/g,"").replace(/\s+/g," ").split(/(?<=[.!?…])\s+/).filter(Boolean);
+ return parts.reduce((p,s)=>p.then(()=>new Promise(res=>{if(id!==spk)return res();
+  try{const u=new SpeechSynthesisUtterance(s);u.lang="tr-TR";if(v)u.voice=v;u.rate=Number(cfg.rate)||1;u.pitch=Number(cfg.pitch)||1.45;u.onend=u.onerror=()=>res();speechSynthesis.speak(u)}catch(e){res()}})),Promise.resolve())}
+const vo=()=>!$("vo").hidden;
+function setSt(txt,s){$("vs").textContent=txt;$("vo").dataset.s=s}
+function setMic(on){listening=on;$("cm").classList.toggle("on",on);if(vo())setSt(on?"Dinliyorum…":"Dokun ve konuş",on?"listen":"idle")}
+function got(t){t=(t||"").trim();if(!t)return;stopVoice();send(t)}
+function stopVoice(){try{const P=CP("SpeechRecognition");P&&P.stop()}catch(e){}try{rec&&rec.stop()}catch(e){}setMic(false);$("ci").placeholder="Mesajını yaz…"}
+function fallbackRec(){
+ if(!SR){$("ci").placeholder="Ses tanıma bu tarayıcıda yok, yazarak devam et.";return}
+ try{rec=new SR();rec.lang="tr-TR";rec.interimResults=false;rec.onresult=e=>got(e.results[0][0].transcript);rec.onend=()=>setMic(false);
+  rec.onerror=()=>{setMic(false);$("ci").placeholder="Mikrofon kullanılamadı. İzni kontrol et."};rec.start();setMic(true)}catch(e){setMic(false)}}
+const CP=n=>window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins[n];
+function startVoice(){if(listening||busy)return;const P=CP("SpeechRecognition");
+ if(P){setMic(true);(P.requestPermissions?P.requestPermissions():Promise.resolve()).then(()=>P.start({language:"tr-TR",maxResults:1,partialResults:false,popup:false})).then(r=>{setMic(false);got(r&&r.matches&&r.matches[0])}).catch(()=>setMic(false));return}
+ fallbackRec()}
+
+$("cm").onclick=()=>{if(listening)stopVoice();else{hush();startVoice()}};
+$("orb").onclick=()=>{if(listening)stopVoice();else{hush();startVoice()}};
+$("hw").onclick=()=>{$("vo").hidden=false;$("vt").textContent="";setSt("Dokun ve konuş","idle");hush();startVoice()};
+$("vx").onclick=()=>{$("vo").hidden=true;stopVoice();hush()};
+$("hv").onclick=()=>{speak=!speak;cfg.ses=speak;save("cfg",cfg);if(!speak)hush();applyCfg()};
+
+/* Sohbet */
+let chat=load("chat",[]);
+function btn(t,f){const b=document.createElement("button");b.textContent=t;b.onclick=f;return b}
+function draw(){
+ const m=$("msgs");m.textContent="";
+ if(!chat.length){const h=document.createElement("div");h.className="hero";
+  const a=document.createElement("div");a.className="av";a.textContent=(cfg.bot||"E")[0].toUpperCase();
+  const t=document.createElement("div");t.className="ht";t.textContent="Merhaba"+((cfg.hitap||cfg.me)?" "+(cfg.hitap||cfg.me):"")+"!";
+  const s=document.createElement("div");s.className="hs";s.textContent="Ben "+(cfg.bot||"asistanın")+". Bugün sana nasıl yardımcı olabilirim?";
+  const c=document.createElement("div");c.className="chips";
+  ["Bugünümü planla","Bana bir fıkra anlat","Beni motive et","Akşam yemeği öner","Bir şeyi basitçe açıkla"].forEach(x=>c.appendChild(btn(x,()=>send(x))));
+  h.append(a,t,s,c);m.appendChild(h)}
+ chat.forEach((x,i)=>{const w=document.createElement("div");w.className="w "+(x.r=="u"?"me":"ai");
+  const b=document.createElement("div");b.className="msg";b.textContent=x.t||"…";w.appendChild(b);
+  if(x.r=="a"&&x.t&&!(busy&&i==chat.length-1)){const a=document.createElement("div");a.className="act";
+   a.append(btn("Dinle",()=>say(x.t,true)),btn("Kopyala",()=>{try{navigator.clipboard.writeText(x.t)}catch(e){}}));w.appendChild(a)}
+  m.appendChild(w)});
+ $("main").scrollTop=1e9}
+async function send(t){
+ t=(t||$("ci").value).trim();if(!t||busy)return;
+ $("t-chat").classList.contains("on")||document.querySelector('nav [data-t=chat]').click();
+ $("ci").value="";$("ci").style.height="auto";busy=true;hush();
+ chat.push({r:"u",t},{r:"a",t:""});const last=chat[chat.length-1];draw();$("cs").disabled=true;
+ if(vo()){setSt("Düşünüyorum…","think");$("vt").textContent=t}
+ const h=chat.slice(0,-1).slice(-20).map(x=>({role:x.r=="u"?"user":"assistant",content:x.t}));
+ while(h.length&&h[0].role!="user")h.shift();h[0].content=sys()+h[0].content;
+ try{const r=await callAI(h,{tools:true,status:x=>{last.t=x;draw()}});last.t=r.text}catch(e){last.t=errMsg(e)}
+ chat=chat.slice(-60);save("chat",chat);busy=false;$("cs").disabled=false;draw();
+ if(speak||vo()){if(vo()){setSt("Konuşuyorum…","speak");$("vt").textContent=last.t}await say(last.t,vo());if(vo()){setSt("Dokun ve konuş","idle");startVoice()}}}
+$("cs").onclick=()=>send();
+$("ci").oninput=e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,120)+"px"};
+$("ci").onkeydown=e=>{if(e.key=="Enter"&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();send()}};
+
+/* Çeviri */
+$("tb").onclick=async()=>{const t=$("ti").value.trim();if(!t)return;$("tb").disabled=true;$("to").textContent="…";
+ try{const r=await ask("Aşağıdaki metni "+$("tl").value+" diline çevir. Sadece çeviriyi yaz, başka bir şey ekleme.\n\n"+t,x=>$("to").textContent=x);$("to").textContent=r.text}catch(e){$("to").textContent="Çeviri yapılamadı."}
+ $("tb").disabled=false};
+$("tc").onclick=async()=>{try{await navigator.clipboard.writeText($("to").textContent);$("tc").textContent="Kopyalandı ✓";setTimeout(()=>$("tc").textContent="Kopyala",1500)}catch(e){}};
+
+/* Notlar */
+let notes=load("notes",[]);
+function drawNotes(){const l=$("nl"),q=$("nq").value.trim().toLowerCase();l.textContent="";
+ const sh=notes.map((n,i)=>({n,i})).filter(o=>!q||(o.n.t+o.n.s).toLowerCase().includes(q));
+ if(!sh.length){const e=document.createElement("div");e.className="mu";e.style.cssText="text-align:center;padding:24px";e.textContent=notes.length?"Eşleşen not yok.":"Henüz not yok.";l.appendChild(e)}
+ sh.forEach(({n,i})=>{const c=document.createElement("div");c.className="card";const tx=document.createElement("div");tx.textContent=n.t;c.appendChild(tx);
+  if(n.s){const s=document.createElement("div");s.style.cssText="margin-top:10px;padding:10px;border-radius:12px;background:var(--ac2)";s.textContent="Özet: "+n.s;c.appendChild(s)}
+  const r=document.createElement("div");r.className="row";
+  const b1=document.createElement("button");b1.className="btn g";b1.textContent="Özetle";
+  b1.onclick=async()=>{b1.disabled=true;b1.textContent="…";try{const o=await ask("Bu notu Türkçe, 2-3 kısa cümleyle özetle:\n\n"+n.t);n.s=o.text;save("notes",notes)}catch(e){}drawNotes()};
+  const b2=document.createElement("button");b2.className="btn g";b2.textContent="Sil";b2.onclick=()=>{notes.splice(i,1);save("notes",notes);drawNotes()};
+  r.append(b1,b2);c.appendChild(r);l.appendChild(c)})}
+$("na").onclick=()=>{const t=$("ni").value.trim();if(!t)return;notes.unshift({t,s:""});$("ni").value="";save("notes",notes);drawNotes()};
+$("nq").oninput=drawNotes;drawNotes();
+
+/* Plan */
+let tasks=load("tasks",[]);
+function drawTasks(){const l=$("pl");l.textContent="";
+ tasks.forEach((k,i)=>{const d=document.createElement("div");d.className="task"+(k.d?" d":"");
+  const c=document.createElement("input");c.type="checkbox";c.checked=k.d;c.onchange=()=>{k.d=c.checked;save("tasks",tasks);drawTasks()};
+  const s=document.createElement("span");s.textContent=k.t;const x=document.createElement("button");x.className="x";x.textContent="✕";
+  x.onclick=()=>{tasks.splice(i,1);save("tasks",tasks);drawTasks()};d.append(c,s,x);l.appendChild(d)});
+ const n=tasks.filter(k=>k.d).length;$("pc").textContent=tasks.length?n+" / "+tasks.length+" görev tamamlandı":"Bugün için görev ekle.";
+ $("pb").style.width=(tasks.length?n/tasks.length*100:0)+"%"}
+function addTask(){const t=$("pi").value.trim();if(!t)return;tasks.push({t,d:false});$("pi").value="";save("tasks",tasks);drawTasks()}
+$("pa").onclick=addTask;$("pi").onkeydown=e=>{if(e.key=="Enter")addTask()};
+$("pp").onclick=async()=>{const open=tasks.filter(k=>!k.d).map(k=>"- "+k.t);$("po").style.display="block";
+ if(!open.length){$("po").textContent="Önce görev ekle.";return}
+ $("pp").disabled=true;$("po").textContent="…";
+ try{const r=await ask(sys()+"Aşağıdaki görevler için bugüne uygun, gerçekçi bir saat saat plan hazırla. Öncelik sırasını belirt, kısa molalar ekle.\n\n"+open.join("\n"),x=>$("po").textContent=x);$("po").textContent=r.text}catch(e){$("po").textContent="Plan hazırlanamadı."}
+ $("pp").disabled=false};
+drawTasks();
+
+/* Ödev */
+let hwFile=null,hwHist=[];
+async function shrink(f){try{const b=await createImageBitmap(f);const k=Math.min(1,1400/Math.max(b.width,b.height));const c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.85))}catch(e){return f}}
+$("hwc").onclick=()=>$("hwf").click();
+$("hwf").onchange=async e=>{const f=e.target.files[0];if(!f)return;hwFile=await shrink(f);const r=new FileReader();r.onload=()=>{$("hwp").src=r.result;$("hwp").hidden=false};r.readAsDataURL(hwFile);$("hwc").textContent="Fotoğrafı değiştir"};
+function hwSys(){const m=$("hwm").value,l=$("hwl").value;
+ return sys()+"Şu an "+l+" seviyesindeki bir çocuğa ödevinde yardım ediyorsun. Çocuğa uygun, sabırlı, cesaretlendirici ve hafif esprili konuş. Türkiye müfredatına uygun anlat. "+(m=="coz"?"Soruyu çöz, her adımı kısaca anlat ve sonunda cevabı net söyle. ":m=="ogret"?"Cevabı hemen verme; önce ipucu ver, çocuğa küçük sorular sorarak adım adım ilerlet, takılırsa daha çok yardım et. ":"Fotoğraftaki veya yazılan konuyla ilgili çocuğa tek tek, kısa sorular sor. Her cevaptan sonra doğru mu yanlış mı söyle, nedenini açıkla ve sıradaki soruyu sor. ")+"Fotoğraf okunaksızsa hangi kısmı okuyamadığını söyle ve yeniden çekmesini iste.\n\n"}
+async function hwRun(text,first){
+ $("hwg").disabled=true;$("hws").disabled=true;$("hwo").style.display="block";$("hwo").textContent="…";
+ const msgs=hwHist.concat([{role:"user",content:(first?hwSys():"")+text}]);
+ const opts={onText:o=>$("hwo").textContent=o.text,cache:false};
+ try{const r=await callAI(msgs,{images:first&&hwFile?[hwFile]:null});$("hwo").textContent=r.text;hwHist=msgs.concat([{role:"assistant",content:r.text}]);$("hwfu").style.display="block";if(speak)say(r.text)}
+ catch(e){$("hwo").textContent=errMsg(e)}
+ $("hwg").disabled=false;$("hws").disabled=false}
+$("hwg").onclick=()=>{const t=$("hwt").value.trim();if(!hwFile&&!t){$("hwo").style.display="block";$("hwo").textContent="Önce ödevin fotoğrafını çek ya da konuyu yaz.";return}hwHist=[];hwRun(t||"Fotoğraftaki ödevle ilgili yardım et.",true)};
+$("hws").onclick=()=>{const t=$("hwq").value.trim();if(!t)return;$("hwq").value="";hwRun(t,false)};
+$("hwl2").onclick=()=>say($("hwo").textContent,true);
+
+/* Cihazlar */
+function acts(d){const k=d.id.split(".")[0];return k=="vacuum"?[["Başlat","vacuum","start"],["Dön","vacuum","return_to_base"]]:k=="button"?[["Çalıştır","button","press"]]:(k=="script"||k=="scene")?[["Çalıştır",k,"turn_on"]]:[["Aç","homeassistant","turn_on"],["Kapat","homeassistant","turn_off"]]}
+async function drawDev(){const l=$("dvl");l.textContent="";if(!CN.ha||!CN.tok)return;$("cn-st").textContent="Cihazlar getiriliyor…";
+ try{const d=await devices();$("cn-st").textContent=d.length+" cihaz bulundu.";
+  d.forEach(x=>{const c=document.createElement("div");c.className="card";const n=document.createElement("b");n.textContent=x.name;const t=document.createElement("div");t.className="mu";t.textContent=x.id+" · "+x.state;c.append(n,t);
+   const r=document.createElement("div");r.className="row";
+   acts(x).forEach(a=>{const b=btn(a[0],async()=>{try{await haFetch("/api/services/"+a[1]+"/"+a[2],{method:"POST",body:JSON.stringify({entity_id:x.id})})}catch(e){}setTimeout(drawDev,900)});b.className="btn g";r.appendChild(b)});
+   c.appendChild(r);l.appendChild(c)})}catch(e){$("cn-st").textContent="Bağlanamadı: "+e.message}}
+$("cn-key").value=CN.key;$("cn-ha").value=CN.ha;$("cn-tok").value=CN.tok;
+$("cn-save").onclick=()=>{CN.key=$("cn-key").value.trim();CN.ha=$("cn-ha").value.trim();CN.tok=$("cn-tok").value.trim();save("conn",CN);CN.ha?drawDev():$("cn-st").textContent="Kaydedildi.";};
+drawDev();
+/* Ayarlar */
+function fillVoices(){const s=$("s-voice");s.textContent="";const a=document.createElement("option");a.value="";a.textContent="Otomatik (kadın sesi seç)";s.appendChild(a);
+ trVoices().forEach(v=>{const o=document.createElement("option");o.value=v.name;o.textContent=v.name;s.appendChild(o)});s.value=cfg.voice||"";
+ $("s-vinfo").textContent=trVoices().length?trVoices().length+" Türkçe ses bulundu. Hepsini deneyebilirsin.":"Tarayıcı ses listesi vermedi, telefonun varsayılan sesi kullanılıyor."}
+function applyCfg(){
+ document.documentElement.dataset.theme=cfg.th||"";if(!cfg.th)document.documentElement.removeAttribute("data-theme");
+ $("hn").textContent=cfg.bot||"Asistanım";$("hav").textContent=(cfg.bot||"A")[0].toUpperCase();
+ $("hs").textContent=(cfg.hitap||cfg.me)?"Merhaba "+(cfg.hitap||cfg.me):"Kişisel yapay zekâ asistanın";
+ $("s-me").value=cfg.me;$("s-hi").value=cfg.hitap;$("s-bot").value=cfg.bot;$("s-ton").value=cfg.ton;$("s-ek").value=cfg.ek;
+ $("s-rate").value=String(cfg.rate||1);$("s-pitch").value=String(cfg.pitch||1.45);$("s-th").value=cfg.th||"";
+ if($("s-voice").options.length>1)$("s-voice").value=cfg.voice||"";
+ $("hv").classList.toggle("on",speak);draw()}
+function readCfg(){cfg.me=$("s-me").value.trim();cfg.hitap=$("s-hi").value.trim();cfg.bot=$("s-bot").value.trim();cfg.ton=$("s-ton").value;cfg.ek=$("s-ek").value.trim();
+ cfg.rate=Number($("s-rate").value);cfg.pitch=Number($("s-pitch").value);cfg.voice=$("s-voice").value;cfg.th=$("s-th").value}
+$("s-save").onclick=()=>{readCfg();save("cfg",cfg);applyCfg();$("s-save").textContent="Kaydedildi ✓";setTimeout(()=>$("s-save").textContent="Kaydet",1500)};
+$("s-test").onclick=()=>{readCfg();$("s-vinfo").textContent="Konuşan ses: "+((pickVoice()||{}).name||"telefonun varsayılan sesi");
+ say("Merhaba "+(cfg.hitap||cfg.me||"")+", ben "+(cfg.bot||"asistanın")+". Bugün de bana kalmış, değil mi?",true)};
+$("s-clr").onclick=()=>{chat=[];save("chat",chat);draw()};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=fillVoices;
+fillVoices();applyCfg();
+(async()=>{const T=CP("TextToSpeech");if(!T||!T.getSupportedVoices)return;try{const r=await T.getSupportedVoices();const e=$("s-voice");e.textContent="";const a=document.createElement("option");a.value="";a.textContent="Otomatik";e.appendChild(a);
+ (r.voices||[]).forEach((v,i)=>{if(!/^tr/i.test(v.lang||""))return;const o=document.createElement("option");o.value=i;o.textContent=v.name;e.appendChild(o)});e.value=cfg.voice;$("s-vinfo").textContent="Telefondaki Türkçe sesler listelendi."}catch(x){}})();
+</script>
+</body>
+</html>
